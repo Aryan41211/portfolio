@@ -1,0 +1,18 @@
+<h2>Spotting changes in a model’s inputs</h2>
+<p>Imagine a model trained on last year’s data. A new batch arrives with very different values. Is that an early warning or just an unusual week?</p>
+<p>I built a dashboard that puts training runs, model versions and feature-level alerts in one place. It lets me investigate what changed before deciding whether to retrain a model.</p>
+<h2>When should an alert fire?</h2>
+<p>The Population Stability Index (PSI) measures how much the distribution of a feature has changed. A low cutoff catches smaller shifts, but it can also raise more false alarms.</p>
+<section class="lab" data-lab="drift" aria-label="Illustrative drift threshold">
+<p class="eyebrow">Example · One monitoring window</p>
+<p>Keep the PSI score at 0.12 and move the cutoff. In this example, the monitor flags scores above the cutoff.</p>
+<label for="cutoff">PSI cutoff <b id="cutoff-val">0.05</b></label>
+<input id="cutoff" type="range" min="0.01" max="0.30" step="0.01" value="0.05">
+<output for="cutoff" aria-live="polite">Alert. The score of 0.12 exceeds the cutoff of 0.05.</output></section>
+<h2>When a benchmark gives the same input two labels</h2>
+<p>The experiment compared five drift detectors. I used 54 synthetic scenarios to choose thresholds and kept 36 rows for evaluation. The first thing to check is whether those rows represent 36 different situations.</p>
+<p>Replaying the generator with seed 42, 5% missing values and the original noise settings produces <strong>25 distinct input pairs across 36 rows</strong>. Two groups of identical inputs have conflicting labels. In the original matrix, rows 3 and 6 describe unchanged data. Row 36 produces the same arrays but calls them a change in scale. The generator kept the scale factor at one in all three cases.</p>
+<p>That makes the detector scores hard to interpret. I’d correct the labels, use different seeds for each split and check for duplicate inputs before comparing thresholds again.</p>
+<p><a href="https://github.com/Aryan41211/ml-pipeline-monitor/blob/bdc79c6df62d92680696864d75731ea3b3467676/src/ml_pipeline_monitor/ml/drift_scenarios.py#L54-L86">Inspect the scenario generator</a> · <a href="https://github.com/Aryan41211/ml-pipeline-monitor/blob/bdc79c6df62d92680696864d75731ea3b3467676/scripts/mlpm_drift_intelligence_benchmark.py#L365-L457">See how the split was made</a></p>
+<h2>What I’d do after an alert</h2>
+<p>I’d check the incoming data first. A change in how we record a value can look like a change in the people or events it describes. Once the outcomes are available, I’d compare predictions against them to see whether the model actually got worse.</p>
