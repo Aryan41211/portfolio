@@ -1,0 +1,21 @@
+<h2>Matching a picture to words</h2>
+<p>I trained two models from scratch on a laptop with a 6 GB GPU. One reads images and the other reads text. Each turns its input into a list of 256 numbers. During training, the models learn to place an image close to its captions in that shared space.</p>
+<h2>When more examples hurt</h2>
+<p>My laptop could handle only a small batch at a time. I tried keeping examples from earlier batches in a memory queue so the model could compare each image with more captions.</p>
+<p>To see whether the queue helped, I started two runs from the same checkpoint and trained each for one more epoch.</p>
+<figure class="experiment"><figcaption>Validation · Image-to-text Recall@10</figcaption>
+<div class="bar-data"><span>Queue on</span><div><i style="width:53.54%"></i></div><b>10.51%</b></div>
+<div class="bar-data"><span>Queue off</span><div><i style="width:100%"></i></div><b>19.63%</b></div></figure>
+<p>With the queue off, the validation score was <strong>9.12 percentage points higher</strong>. My hypothesis is that the stored examples became less useful as the models changed. I’d test that by varying the age of the stored examples and repeating the comparison with different random seeds.</p>
+<p><a href="https://github.com/Aryan41211/VectorMind/blob/b370a1802509d8af2b951a044bb116c4f63b2965/docs/KNOWN_ISSUES.md#L332-L353">Read the experiment notes</a></p>
+<h2>What counts as a hit?</h2>
+<p>For each image, the evaluator checks whether at least one correct caption appears among the first few results. Try changing how many results count in this example.</p>
+<section class="lab" data-lab="rank" aria-label="Example of ranked captions">
+<p class="eyebrow">Example · Ranked caption IDs</p>
+<p>Captions 7 and 4 both describe the image.</p>
+<ol class="chips" aria-label="Ranked results"><li>9</li><li>7</li><li>4</li><li>2</li><li>5</li></ol>
+<label for="k">Results to consider <b id="k-val">2</b></label><input id="k" type="range" min="1" max="5" value="2" step="1">
+<output for="k" aria-live="polite">Hit. One correct caption appears in the first two results.</output></section>
+<h2>How the final model performed</h2>
+<p>On my held-out Flickr30k test split, the final model found a correct caption in the first ten results for <strong>919 of 3,179 images</strong>. That’s 28.91% image-to-text Recall@10 across 15,895 candidate captions. Searching in the other direction, the model found the right image for 26.22% of captions.</p>
+<p><a href="https://github.com/Aryan41211/VectorMind/blob/b370a1802509d8af2b951a044bb116c4f63b2965/reports/RESULTS.md">Test report</a> · <a href="https://github.com/Aryan41211/VectorMind/blob/b370a1802509d8af2b951a044bb116c4f63b2965/reports/metrics_test.json">Saved metrics</a></p>
