@@ -1,0 +1,19 @@
+<h2>Would a reviewer see the same change?</h2>
+<p>On one earnings call, a manager might answer a question with a specific number. On the next, the same question might get a general reassurance. I wanted to know whether a model could consistently pick up that difference.</p>
+<p>I built EarningsLens to extract earnings call transcripts, score responses and compare quarters. I focused on whether management answered questions directly or avoided them.</p>
+<h2>A small scoring error can reverse a trend</h2>
+<p>I compared the distance between the model and reviewer scores, then checked whether the two agreed on which call sounded more evasive. Those tests answer different questions.</p>
+<section class="lab" data-lab="trend" aria-label="Illustrative transcript score comparison">
+<p class="eyebrow">Try it · Two fictional calls</p>
+<p>A reviewer scored the calls 4 and 6 out of 10. A higher score means a more evasive answer. The model scored the first call 5 out of 10. Change its second score.</p>
+<div class="score-pair" aria-hidden="true"><div><span>Reviewer</span><strong>4 → 6</strong></div><div><span>Model</span><strong data-trend>5 → 4</strong></div></div>
+<label for="score">Second model score <b>4 / 10</b></label>
+<input id="score" type="range" min="1" max="10" step="1" value="4">
+<output for="score" aria-live="polite">Opposite directions. The mean absolute error is 1.5 points, yet the model says the second answer was less evasive.</output>
+</section>
+<h2>What happened on the real transcripts</h2>
+<p>In one evaluation against 11 human ratings, the model missed the reviewer’s score by <strong>1.73 points</strong> on average. Its Spearman rank correlation was <strong>0.10</strong>, so the model did a poor job of putting the calls in the same order as the reviewer.</p>
+<p>Only four adjacent-quarter comparisons were available. The model agreed with the reviewer on two. That was too little evidence to rely on a trend label.</p>
+<p><a href="https://github.com/Aryan41211/EarningLens/blob/d4e5e5a7f319555e3bb0b74b3c557ba73335659c/EVALUATION.md#L11-L34">Read the 11-call evaluation</a> · <a href="https://github.com/Aryan41211/EarningLens/blob/d4e5e5a7f319555e3bb0b74b3c557ba73335659c/scripts/run_evaluation.py">Inspect the evaluation code</a></p>
+<h2>What I’d change next</h2>
+<p>I’d compare each model on the same reviewed transcripts and examine the passages behind the biggest disagreements. Where reviewers disagree with each other, I’d refine the scoring instructions before changing the model.</p>
