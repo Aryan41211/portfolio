@@ -1,0 +1,19 @@
+<h2>Where a number comes from</h2>
+<p>If a report says that operating margin increased, I want to be able to trace that statement back to operating income, revenue and the period each figure covers.</p>
+<p>I built EquiPilot AI as a research tool. A LangGraph workflow routes a question to market data, news and sentiment tools, then brings their results together in a report. I kept the financial calculations in separate Python functions so I could check them independently.</p>
+<h2>What happens when revenue is zero?</h2>
+<p>Operating margin divides operating income by revenue. If revenue is zero, the calculation has no valid result. Displaying 0% would incorrectly suggest that the calculation produced a valid result.</p>
+<section class="lab" data-lab="margin" aria-label="Illustrative operating margin calculator">
+<p class="eyebrow">Try it · Fictional company</p>
+<p>Hold operating income at 20 units. Change revenue, then move it all the way to zero.</p>
+<div class="formula" aria-hidden="true"><span>20</span><span>÷</span><span data-revenue>100</span><span>=</span><strong data-ratio>20%</strong></div>
+<label for="revenue">Revenue <b>100 units</b></label>
+<input id="revenue" type="range" min="0" max="200" step="20" value="100">
+<output for="revenue" aria-live="polite">Operating margin is 20%. The company earns 20 units of operating income per 100 units of revenue.</output>
+</section>
+<h2>What I could verify</h2>
+<p>The calculation functions handle missing inputs and zero denominators explicitly. They also cover measures such as free cash flow and return on equity. I can test those functions with small examples where I know the answer in advance.</p>
+<p>A generated report needs a separate check. The saved evaluation defines measures for numerical accuracy, citations and unsupported claims, but it contains <strong>zero evaluated reports</strong>. The accuracy of the generated writing is still an open question.</p>
+<p><a href="https://github.com/Aryan41211/Equipilot-AI/blob/1fc9803714d19b568dcd5932be621dbc986498a1/backend/services/financial_analysis.py#L18-L64">Read the calculation functions</a> · <a href="https://github.com/Aryan41211/Equipilot-AI/blob/1fc9803714d19b568dcd5932be621dbc986498a1/EQUIPILOT_RESEARCH_EVALUATION.json">Review the evaluation record</a></p>
+<h2>The next test I’d run</h2>
+<p>I’d give the system two filings from different quarters and deliberately leave one revenue figure out. A reviewer could then check that every ratio uses figures from the same period and that the report leaves the missing comparison open.</p>
