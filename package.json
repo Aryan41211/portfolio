@@ -1,0 +1,16 @@
+{
+  "name": "aryan-blue-knot-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node preview.mjs",
+    "start": "node preview.mjs",
+    "build": "node build.mjs",
+    "check": "node verify.mjs && node verify-ui.mjs",
+    "test": "node build.mjs && node verify.mjs && node verify-ui.mjs && node smoke.mjs"
+  }
+}
