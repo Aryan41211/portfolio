@@ -1,0 +1,18 @@
+<h2>Following an answer back to a document</h2>
+<p>When I search a long document, I want to see the passage behind an answer. I built a pipeline that splits documents into passages, ranks them and preserves a reference to the original text.</p>
+<p>Keyword search works well for exact terms such as product names. Vector search helps when a question uses different wording. Combining the two gives the system more ways to find a useful passage.</p>
+<h2>When can you reuse a result?</h2>
+<p>I added a cache for repeated searches. Each result has a time limit. If the cache fills up sooner, it removes the entry that has gone the longest without being used.</p>
+<section class="lab" data-lab="cache" aria-label="Example of a cached search">
+<p class="eyebrow">Example · A 60-second time limit</p>
+<p>Set the time limit to 60 seconds. The cache reuses a result while its age is at or below that limit. Reading the result does not restart the timer.</p>
+<label for="time">Time since the search <b id="time-val">45 s</b></label>
+<input id="time" type="range" min="0" max="90" value="45" step="1">
+<output for="time" aria-live="polite">Reuse the result. It has 15 seconds left.</output></section>
+<p>This example assumes the same workspace, document versions and filters. A change in any of them can make a cached result irrelevant. <a href="https://github.com/Aryan41211/Retrieval-Intelligence-Platform/blob/ae764de9ed4aea47dfc7bc378cc7aaa15dacd4cd/backend/retrieval/retrieval_cache.py#L89-L111">See the expiry check</a>.</p>
+<h2>Why a fast response can be a bad sign</h2>
+<p>In a load test with ten concurrent requests, only 16 of 50 requests succeeded. The other 34 returned HTTP 429 because they hit a rate limit. A single latency figure hid what people were experiencing.</p>
+<p>I’d report response times for successful requests separately, alongside the number of rate limits, timeouts and server errors.</p>
+<p><a href="https://github.com/Aryan41211/Retrieval-Intelligence-Platform/blob/ae764de9ed4aea47dfc7bc378cc7aaa15dacd4cd/RIP_LOAD_TEST_REPORT.md">Read the load test report</a></p>
+<h2>What I’d measure next</h2>
+<p>An eight-question offline exercise used a simulated answer generator to check the evaluation process. With a larger set of reviewed questions, I’d measure two things separately. Did the search find the right passage? Did the answer use it correctly?</p>
