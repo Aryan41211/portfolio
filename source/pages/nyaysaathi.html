@@ -1,0 +1,19 @@
+<h2>A search that starts in everyday language</h2>
+<p>Someone looking for help with an unpaid salary might type “salary nahi mila”. A document about the same problem might use “non-payment of wages”. Searching for the exact words can miss a useful match.</p>
+<p>I built NyaySaathi to search descriptions of Indian legal procedures in English and Hinglish. The first step was getting different ways of describing the same problem into a form the search engine could compare.</p>
+<h2>Why I match longer phrases first</h2>
+<p>In the query processor, I match a whole phrase before replacing individual words. That gives a specific expression like “job se nikal diya” a chance to match as a unit. The rewritten text is a search hint. It doesn’t establish what happened.</p>
+<section class="lab" data-lab="language" aria-label="Hinglish normalization example">
+<p class="eyebrow">Try it · Four phrases from the code</p>
+<p>Move through the examples to see the phrase the search engine receives.</p>
+<div class="mapping" aria-hidden="true"><span data-input>salary nahi mila</span><span>→</span><strong data-normal>salary not paid</strong></div>
+<label for="phrase">Phrase <b>1 of 4</b></label>
+<input id="phrase" type="range" min="1" max="4" step="1" value="1">
+<output for="phrase" aria-live="polite">“salary nahi mila” becomes “salary not paid”. Keeping “not” preserves the meaning of the question.</output>
+</section>
+<h2>From 500 records to 232 cases</h2>
+<p>I removed duplicate entries from the benchmark collection, encoded the 232 distinct cases with MPNet and put the normalized vectors into a FAISS index. The search can then retrieve a passage even when its wording differs from the query.</p>
+<p>On 232 automatically generated queries, MPNet reached <strong>0.87 Precision@5</strong> versus 0.76 for BM25. The benchmark used categories to judge relevance. A result can belong to the right category and still give the wrong procedure for a particular situation.</p>
+<p><a href="https://github.com/Aryan41211/Nyaysaathi/blob/477c0da139f2f6fa63ff3086226332dc123ba549/backend/api/nlp/query_processor.py#L42-L63">See the phrase mappings</a> · <a href="https://github.com/Aryan41211/Nyaysaathi/blob/477c0da139f2f6fa63ff3086226332dc123ba549/NYAYSAATHI_BENCHMARK_REPORT.md#L11-L51">Compare search methods</a></p>
+<h2>How I’d check the results</h2>
+<p>When duplicate rows disappear, a row number can point to a different case. I’d give each case a stable ID and check that the same questions still point to the same cases after a shuffle. Then I’d ask reviewers to compare results for the original and rewritten questions side by side.</p>
