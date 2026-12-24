@@ -1,0 +1,19 @@
+<h2>Choosing where to look</h2>
+<p>“When does it expire?” is hard to answer without context. If the question is about a saved search, a product manual might contain the answer. If it’s about a recent policy change, an older manual may be misleading.</p>
+<p>I built a retrieval-augmented generation (RAG) workflow with three routes. It can search an indexed collection, search the web or send a general question directly to a language model. For document searches, the graph checks whether the passages address the question.</p>
+<h2>Putting a limit on retries</h2>
+<p>When the retrieved text is weak, the graph can rewrite the question and search again. Without a limit, an unsuccessful query could keep returning to the same step. I added a counter so the graph has a defined exit.</p>
+<section class="lab" data-lab="rewrite" aria-label="Illustrative rewrite decisions">
+<p class="eyebrow">Try it · A two-rewrite limit</p>
+<p>Assume each search still produces weak evidence. Move through the attempts to see what the current routing rule does.</p>
+<div class="rephrase" data-question>“When does it expire?”</div>
+<label for="attempts">Rewrites used <b>0 of 2</b></label>
+<input id="attempts" type="range" min="0" max="2" step="1" value="0">
+<output for="attempts" aria-live="polite">Rewrite the question. Both rewrites are available.</output>
+</section>
+<h2>What stopped the evaluation</h2>
+<p>In a local run with Gemma 3 12B through Ollama, all <strong>14 requests</strong> failed before returning an answer. The log included model startup failures, memory errors and embedding requests that failed. There were no completed answers to score.</p>
+<p>That changes the first debugging step. I’d check one embedding and one short model response independently before running the question set again. I’d report the number of answers returned alongside the quality of those answers.</p>
+<p><a href="https://github.com/Aryan41211/Adaptive-rag/blob/e823de15b8d3abed080a93e266cf4e9d854720d4/src/tools/graph_tools.py#L26-L69">Trace the routing rule</a> · <a href="https://github.com/Aryan41211/Adaptive-rag/blob/e823de15b8d3abed080a93e266cf4e9d854720d4/artifacts/evals/ollama-gemma3-12b.json">Inspect the recorded run</a></p>
+<h2>When the assistant should stop</h2>
+<p>At the rewrite limit, the current graph moves on to generation with whatever context it has. I’d test a different ending for weak evidence. The assistant could show the closest passage, say what’s missing and ask which saved search the person meant.</p>
