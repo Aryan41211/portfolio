@@ -1,0 +1,14 @@
+# Local editing agreement
+
+This is Aryan’s standalone portfolio source. Treat the current site as the approved visual reference. Work on the specific requested change in this directory. Keep an unmodified ZIP as a fallback.
+
+- Read README and the requested prompt. Check for existing edits. Preserve them. If this folder is in a Git repository, use read-only Git during a normal review. Do not touch another checkout, stage, commit, push or deploy unless Aryan separately asks.
+- Preserve the ivory and cobalt design, knot artwork, accessible contrast, normal type sizes, static fallback, visible focus, mobile navigation, light/dark modes and reduced motion. Keep all seven case routes. Use current illustrations and licensed fonts.
+- Keep C++/DSA updates, private contact details, unfinished InfraMesh work, private test notes and API secrets off the website. Never add a made-up credential, production status, result, test count, quote, endorsement or stock screenshot.
+- Edit `source` or the generator. Do not edit generated HTML under `dist`. A case page must work as a direct URL, work without JavaScript for reading, and include a meaningful question, implementation decision, example, evidence, limitation, repository link and next case.
+- Use plain text in the data modules. HTML fragments live under `source/pages`. Never insert unsanitized external strings into HTML. Keep lab descriptions, starting values, disabled fallback and JavaScript in agreement. Keep project titles accurate even if a GitHub repository uses different spelling.
+- A change in metric meaning requires evidence from the specified run. Distinguish validation from test, synthetic from real inputs, simulation from a live model, controlled comparison from unmatched reports. Skip unsupported claims. Leave the drift warning until a corrected replay is available.
+- `npm.cmd test` on Windows or `npm test` elsewhere must run after changes. Test updated behavior in a browser when possible. State which browser checks were unavailable. Do not edit checks purely to suppress failures. For intentional changes update both the source and relevant assertions with a reason.
+- Keep the output file list narrow. No secret files, credentials, screenshots, notes, raw datasets, provider metadata, draft résumés or extra dependency folders under `dist`. Never post external messages. Contact checks should stop at draft creation.
+- For a new case with explicit approval, add a data record and unique slug, page fragment, local artwork, working demonstration and tests. Review `build.mjs`, `verify.mjs`, `verify-ui.mjs` and `smoke.mjs` together. Preserve existing links. For small edits avoid a framework or dependency migration.
+- Finish with changed paths, what the visitor will notice, all commands and exit codes, failures or untested behavior and one way to undo only your own changes.
