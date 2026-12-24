@@ -1,0 +1,40 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "node build.mjs && node verify.mjs && node verify-ui.mjs",
+  "installCommand": "",
+  "outputDirectory": "dist",
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/Resume_Aryan.pdf",
+      "destination": "/assets/Aryan_Kondekar_Resume.pdf",
+      "permanent": false
+    },
+    {
+      "source": "/Aryan_Kondekar_Resume.pdf",
+      "destination": "/assets/Aryan_Kondekar_Resume.pdf",
+      "permanent": false
+    },
+    {
+      "source": "/Resume04.pdf",
+      "destination": "/assets/Aryan_Kondekar_Resume.pdf",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ]
+}
