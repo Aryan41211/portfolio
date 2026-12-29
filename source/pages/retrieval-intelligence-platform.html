@@ -16,3 +16,16 @@
 <p><a href="https://github.com/Aryan41211/Retrieval-Intelligence-Platform/blob/ae764de9ed4aea47dfc7bc378cc7aaa15dacd4cd/RIP_LOAD_TEST_REPORT.md">Read the load test report</a></p>
 <h2>What I’d measure next</h2>
 <p>An eight-question offline exercise used a simulated answer generator to check the evaluation process. With a larger set of reviewed questions, I’d measure two things separately. Did the search find the right passage? Did the answer use it correctly?</p>
+
+<h2>Input, output, failure, limitation</h2>
+<table class="io">
+  <thead><tr><th>Input</th><th>Output</th><th>Failure</th><th>Limitation</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>Question about a long document</td>
+      <td>Passage with highest similarity score</td>
+      <td>Category match ≠ correct procedure (right topic, wrong answer)</td>
+      <td>Semantic support needs separate judgment; a valid marker ≠ a supported claim</td>
+    </tr>
+  </tbody>
+</table>

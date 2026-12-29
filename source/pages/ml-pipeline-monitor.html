@@ -16,3 +16,16 @@
 <p><a href="https://github.com/Aryan41211/ml-pipeline-monitor/blob/bdc79c6df62d92680696864d75731ea3b3467676/src/ml_pipeline_monitor/ml/drift_scenarios.py#L54-L86">Inspect the scenario generator</a> · <a href="https://github.com/Aryan41211/ml-pipeline-monitor/blob/bdc79c6df62d92680696864d75731ea3b3467676/scripts/mlpm_drift_intelligence_benchmark.py#L365-L457">See how the split was made</a></p>
 <h2>What I’d do after an alert</h2>
 <p>I’d check the incoming data first. A change in how we record a value can look like a change in the people or events it describes. Once the outcomes are available, I’d compare predictions against them to see whether the model actually got worse.</p>
+
+<h2>Input, output, failure, limitation</h2>
+<table class="io">
+  <thead><tr><th>Input</th><th>Output</th><th>Failure</th><th>Limitation</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>Reference and current feature distributions</td>
+      <td>PSI score, drift alert, affected features</td>
+      <td>Identical inputs with contradictory labels raise a false alarm</td>
+      <td>Different populations cannot be compared; rows and groups must stay separate</td>
+    </tr>
+  </tbody>
+</table>

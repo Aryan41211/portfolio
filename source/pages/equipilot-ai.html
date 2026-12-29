@@ -17,3 +17,16 @@
 <p><a href="https://github.com/Aryan41211/Equipilot-AI/blob/1fc9803714d19b568dcd5932be621dbc986498a1/backend/services/financial_analysis.py#L18-L64">Read the calculation functions</a> · <a href="https://github.com/Aryan41211/Equipilot-AI/blob/1fc9803714d19b568dcd5932be621dbc986498a1/EQUIPILOT_RESEARCH_EVALUATION.json">Review the evaluation record</a></p>
 <h2>The next test I’d run</h2>
 <p>I’d give the system two filings from different quarters and deliberately leave one revenue figure out. A reviewer could then check that every ratio uses figures from the same period and that the report leaves the missing comparison open.</p>
+
+<h2>Input, output, failure, limitation</h2>
+<table class="io">
+  <thead><tr><th>Input</th><th>Output</th><th>Failure</th><th>Limitation</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>Operating income, revenue, period, units</td>
+      <td>Margin percentage with source IDs and formula</td>
+      <td>Zero denominator (revenue = 0) returns "unavailable", not 0%</td>
+      <td>Zero evaluated reports; accuracy of generated writing is an open question</td>
+    </tr>
+  </tbody>
+</table>

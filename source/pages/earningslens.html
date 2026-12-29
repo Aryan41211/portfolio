@@ -17,3 +17,16 @@
 <p><a href="https://github.com/Aryan41211/EarningLens/blob/d4e5e5a7f319555e3bb0b74b3c557ba73335659c/EVALUATION.md#L11-L34">Read the 11-call evaluation</a> · <a href="https://github.com/Aryan41211/EarningLens/blob/d4e5e5a7f319555e3bb0b74b3c557ba73335659c/scripts/run_evaluation.py">Inspect the evaluation code</a></p>
 <h2>What I’d change next</h2>
 <p>I’d compare each model on the same reviewed transcripts and examine the passages behind the biggest disagreements. Where reviewers disagree with each other, I’d refine the scoring instructions before changing the model.</p>
+
+<h2>Input, output, failure, limitation</h2>
+<table class="io">
+  <thead><tr><th>Input</th><th>Output</th><th>Failure</th><th>Limitation</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>Earnings call transcript, reviewer score</td>
+      <td>Model credibility score (1-10), MAE vs reviewer</td>
+      <td>Constant baseline (predict 5) beats the model on MAE (1.45 vs 1.73)</td>
+      <td>Only 11 human-rated calls; Spearman correlation cannot be computed for constant output</td>
+    </tr>
+  </tbody>
+</table>

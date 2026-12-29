@@ -17,3 +17,16 @@
 <p><a href="https://github.com/Aryan41211/Adaptive-rag/blob/e823de15b8d3abed080a93e266cf4e9d854720d4/src/tools/graph_tools.py#L26-L69">Trace the routing rule</a> · <a href="https://github.com/Aryan41211/Adaptive-rag/blob/e823de15b8d3abed080a93e266cf4e9d854720d4/artifacts/evals/ollama-gemma3-12b.json">Inspect the recorded run</a></p>
 <h2>When the assistant should stop</h2>
 <p>At the rewrite limit, the current graph moves on to generation with whatever context it has. I’d test a different ending for weak evidence. The assistant could show the closest passage, say what’s missing and ask which saved search the person meant.</p>
+
+<h2>Input, output, failure, limitation</h2>
+<table class="io">
+  <thead><tr><th>Input</th><th>Output</th><th>Failure</th><th>Limitation</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>Question, indexed documents, rewrite budget</td>
+      <td>Answer with citations, route taken, rewrite count</td>
+      <td>All 14 local evaluation requests failed before returning an answer</td>
+      <td>No local model available for end-to-end testing; model evaluation blocked</td>
+    </tr>
+  </tbody>
+</table>

@@ -17,3 +17,16 @@
 <p><a href="https://github.com/Aryan41211/Nyaysaathi/blob/477c0da139f2f6fa63ff3086226332dc123ba549/backend/api/nlp/query_processor.py#L42-L63">See the phrase mappings</a> · <a href="https://github.com/Aryan41211/Nyaysaathi/blob/477c0da139f2f6fa63ff3086226332dc123ba549/NYAYSAATHI_BENCHMARK_REPORT.md#L11-L51">Compare search methods</a></p>
 <h2>How I’d check the results</h2>
 <p>When duplicate rows disappear, a row number can point to a different case. I’d give each case a stable ID and check that the same questions still point to the same cases after a shuffle. Then I’d ask reviewers to compare results for the original and rewritten questions side by side.</p>
+
+<h2>Input, output, failure, limitation</h2>
+<table class="io">
+  <thead><tr><th>Input</th><th>Output</th><th>Failure</th><th>Limitation</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>"salary nahi mila" (Hinglish query)</td>
+      <td>Relevant legal procedure (e.g., unpaid wages)</td>
+      <td>Same category, different procedure (right topic, wrong procedure)</td>
+      <td>A category match alone is insufficient; never claim legal correctness from search relevance</td>
+    </tr>
+  </tbody>
+</table>

@@ -19,3 +19,16 @@
 <h2>How the final model performed</h2>
 <p>I tested both search directions on a held-out Flickr30k split. Each image has five matching captions, so I count an image search as a hit when any one of them appears among the first ten results. I'm rechecking the saved rankings against that rule.</p>
 <p><a href="https://github.com/Aryan41211/VectorMind/blob/b370a1802509d8af2b951a044bb116c4f63b2965/reports/RESULTS.md">Test report</a> · <a href="https://github.com/Aryan41211/VectorMind/blob/b370a1802509d8af2b951a044bb116c4f63b2965/reports/metrics_test.json">Saved metrics</a> · <a href="https://github.com/Aryan41211/VectorMind/blob/main/scripts/dataset_integrity_check.py">Dataset integrity check</a></p>
+
+<h2>Input, output, failure, limitation</h2>
+<table class="io">
+  <thead><tr><th>Input</th><th>Output</th><th>Failure</th><th>Limitation</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>Photo of a dog in a park, top 10 results</td>
+      <td>Five closest captions ranked by cosine similarity</td>
+      <td>Attribute binding: a "blue boat" and a "red boat" may swap</td>
+      <td>Spatial relations ("a cat on a mat beside a dog") are near chance</td>
+    </tr>
+  </tbody>
+</table>
